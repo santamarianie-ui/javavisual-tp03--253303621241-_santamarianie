@@ -341,13 +341,13 @@ Aplikasi menggunakan delapan karakter dengan variasi role dan level.
 
 Screenshot berikut menunjukkan tampilan aplikasi sebelum penerapan AppTheme dan fitur tambahan TP10.
 
-![Screenshot Sebelum TP10](screenshot sebelumTP10.png)
+![Screenshot Sebelum TP10](screenshot-sebelumTP10.png)
 
 ### Sesudah Perubahan - MainWindow v0.4
 
 Screenshot berikut menunjukkan tampilan aplikasi setelah penerapan AppTheme, warna berdasarkan role, border, tooltip, dan penekanan visual untuk karakter dengan level minimal 5.
 
-![Screenshot Sesudah TP10](screenshot sesudahTP10.png)
+![Screenshot Sesudah TP10](screenshot-sesudahTP10.png)
 
 ## Analisis Konseptual
 
@@ -365,7 +365,7 @@ Melalui TP10, saya memahami pentingnya pemisahan tanggung jawab antara Model dan
 
 Dokumen analisis TP10:
 
-**Google Docs:** [https://1drv.ms/w/c/251df1b2271152b7/IQCFOvzJMssEQY9wVb61MHpGAUGGpOqxPtRRH5LmwujDa30?e=4aJhFa]
+**Google Docs:** [AnalisakonseptualTP10](https://1drv.ms/w/c/251df1b2271152b7/IQCFOvzJMssEQY9wVb61MHpGAUGGpOqxPtRRH5LmwujDa30?e=WfMdr0)
 
 Pastikan dokumen berisi analisis minimal 500 kata dan dapat diakses oleh siapa saja yang memiliki link dengan izin Viewer (Pelihat).
 
@@ -530,19 +530,19 @@ Wireframe berikut menggambarkan susunan komponen MainWindow v0.5.
 
 Screenshot menunjukkan tampilan aplikasi ketika pertama kali dijalankan dengan ukuran jendela awal.
 
-![Ukuran Awal](screenshot/ukuran-awal.png)
+![Ukuran Awal](Ukuran-Awal.png)
 
 ### B. Jendela Dilebarkan
 
 Screenshot menunjukkan perubahan tampilan ketika jendela diperbesar. Daftar karakter dan wilayah lainnya menyesuaikan ruang yang tersedia.
 
-![Jendela Dilebarkan](screenshot/jendela-dilebarkan.png)
+![Jendela Dilebarkan](jendela-Dilebarkan.png)
 
 ### C. Jendela Dikecilkan
 
 Screenshot menunjukkan tampilan ketika ukuran jendela diperkecil. JScrollPane digunakan agar daftar karakter tetap dapat diakses melalui scrollbar.
 
-![Jendela Dikecilkan](screenshot/jendela-dikecilkan.png)
+![Jendela Dikecilkan](jendela-Dikecilkan.png)
 
 ## 9. Tabel Pengamatan Resize
 
@@ -577,5 +577,3 @@ Penggunaan JScrollPane membantu menjaga agar seluruh daftar karakter tetap dapat
 Dokumen analisis TP12 membahas penggunaan Layout Manager, perilaku BorderLayout, perbandingan GridLayout dan BoxLayout, pemisahan Model dan View, serta fungsi revalidate() dan repaint().
 
 **Google Docs:** [Analisis Konseptual TP12](https://1drv.ms/w/c/251df1b2271152b7/IQCOfKQ78xtuRYq8kcwh4ExlAcLfAHPzwWQOznSiiwf0_mw?e=qzxEG0)
-
-Dokumen analisis berisi minimal 500 kata dan dapat diakses oleh siapa saja yang memiliki link dengan izin Viewer (Pelihat).
