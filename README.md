@@ -341,13 +341,13 @@ Aplikasi menggunakan delapan karakter dengan variasi role dan level.
 
 Screenshot berikut menunjukkan tampilan aplikasi sebelum penerapan AppTheme dan fitur tambahan TP10.
 
-![Screenshot Sebelum TP10](screenshot sebelumTP10.png)
+![TP10 Sebelum](screenshot/tp10-sebelum.png)
 
 ### Sesudah Perubahan - MainWindow v0.4
 
 Screenshot berikut menunjukkan tampilan aplikasi setelah penerapan AppTheme, warna berdasarkan role, border, tooltip, dan penekanan visual untuk karakter dengan level minimal 5.
 
-![Screenshot Sesudah TP10](screenshot sesudahTP10.png)
+![TP10 Sesudah](screenshot/tp10-sesudah.png)
 
 ## Analisis Konseptual
 
