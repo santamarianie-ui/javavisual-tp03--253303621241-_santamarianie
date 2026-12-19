@@ -151,3 +151,85 @@ Dokumen dibagikan dengan akses **Siapa saja yang memiliki link — Pelihat**.
 
 Melalui tugas AP6, saya mempelajari cara mengelola kumpulan objek menggunakan ArrayList, menerapkan equals() untuk membandingkan objek, menjaga encapsulation, serta memahami perbedaan antara reference dan object. Saya juga mengembangkan fitur analitik sendiri melalui method countByType() untuk menambah kemampuan pengelolaan karakter.
 
+# TP8 – GUI DAN MVC (JAVA SWING)
+
+## A. Implementasi MainWindow
+
+Pada tugas ini, aplikasi Character Manager dikembangkan dari program berbasis console menjadi aplikasi GUI menggunakan Java Swing.
+
+Implementasi terdiri dari:
+- `Main.java` sebagai titik awal program.
+- `CharacterManager.java` sebagai pengelola kumpulan data karakter.
+- `MainWindow.java` sebagai tampilan utama aplikasi yang menggunakan `JFrame`.
+
+MainWindow berada di package `com.unpri.charactermanager.view` dan menggunakan inheritance dengan memperluas class `JFrame`.
+
+Data karakter ditampilkan secara dinamis menggunakan perulangan berdasarkan data yang diperoleh dari CharacterManager, bukan dengan membuat JLabel secara manual untuk setiap karakter.
+
+GUI dijalankan menggunakan `SwingUtilities.invokeLater()` agar pembuatan komponen Swing dilakukan melalui Event Dispatch Thread.
+
+## B. Perluasan Data dan Mini-Challenge
+
+Aplikasi menggunakan delapan karakter, yaitu:
+
+| No. | Nama | Tipe | Level |
+|---|---|---|---:|
+| 1 | Arjuna | WARRIOR | 5 |
+| 2 | Merlin | MAGE | 3 |
+| 3 | Athena | ARCHER | 4 |
+| 4 | Leon | WARRIOR | 8 |
+| 5 | Luna | HEALER | 5 |
+| 6 | Raka | MAGE | 5 |
+| 7 | Freya | HEALER | 6 |
+| 8 | Orion | ARCHER | 4 → 6 |
+
+### Karakter Baru dan Alasan Pemilihan
+
+- **Leon – WARRIOR, Level 8:** ditambahkan sebagai karakter petarung dengan level tinggi.
+- **Luna – HEALER, Level 5:** ditambahkan sebagai karakter pendukung dengan level menengah.
+- **Raka – MAGE, Level 5:** ditambahkan untuk menambah variasi karakter penyihir.
+- **Freya – HEALER, Level 6:** ditambahkan sebagai karakter pendukung dengan level lebih tinggi.
+- **Orion – ARCHER, Level 4:** ditambahkan sebagai karakter pemanah. Levelnya kemudian diubah menjadi 6 untuk pengujian perubahan statistik.
+
+### Pengujian Rata-rata Level
+
+**Sebelum perubahan:**
+- Jumlah karakter: 8
+- Total level: 40
+- Rata-rata level: 5.00
+
+**Sesudah perubahan:**
+- Jumlah karakter: 8
+- Total level: 42
+- Rata-rata level: 5.25
+
+Perubahan dilakukan dengan menaikkan level Orion dari 4 menjadi 6. Nilai rata-rata dihitung otomatis menggunakan metode `getAverageLevel()` pada CharacterManager.
+
+### Screenshot Sebelum Perubahan
+
+![Screenshot sebelum perubahan - rata-rata 5.00](screenshot sebelumTP08.png)
+
+### Screenshot Sesudah Perubahan
+
+![Screenshot sesudah perubahan - rata-rata 5.25](screenshot sesudahTP08.png)
+
+## C. Aliran Data dan Konsep MVC
+
+`Main.java` membuat objek karakter dan memasukkannya ke dalam `CharacterManager`. `CharacterManager` berperan sebagai pengelola data karakter dan menyediakan daftar karakter serta statistik yang dibutuhkan aplikasi. `MainWindow.java` menerima objek CharacterManager melalui constructor, kemudian mengambil data dan menampilkannya secara dinamis menggunakan perulangan. Alur ini menerapkan pemisahan Model dan View dalam pendekatan MVC sederhana, meskipun pengambilan data pada implementasi ini belum dimediasi oleh class Controller terpisah.
+
+## D. Dokumentasi Analisis GUI dan MVC
+
+Dokumen analisis konseptual TP8:
+
+**[Buka Google Docs – Analisis GUI dan MVC TP8](https://1drv.ms/w/c/251df1b2271152b7/IQDomeX7PMiESIK6f-oBvQmGAUg8kMyukQFxZFaOk1m-GmE?e=LI1h4o)**
+
+Dokumen membahas:
+1. Perbedaan program sekuensial dan event-driven.
+2. Fungsi SwingUtilities.invokeLater().
+3. Kesalahan dan perbaikan kode JFrame.
+4. Relasi is-a dan has-a.
+5. Penempatan proses pengambilan data berdasarkan prinsip MVC.
+
+## Kesimpulan
+
+Melalui TP8, aplikasi Character Manager berhasil dikembangkan menggunakan Java Swing. Aplikasi dapat menampilkan data karakter secara dinamis dan menghitung rata-rata level berdasarkan data yang dikelola CharacterManager. Pengujian dilakukan dengan membandingkan rata-rata level sebelum perubahan sebesar 5.00 dan sesudah perubahan sebesar 5.25.

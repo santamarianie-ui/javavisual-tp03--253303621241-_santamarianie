@@ -3,21 +3,28 @@ package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
 
+/**
+ * Mengelola kumpulan karakter dalam aplikasi Character Manager.
+ * Menggunakan encapsulation agar daftar internal tidak dapat
+ * diubah secara langsung dari luar class.
+ */
 public class CharacterManager {
 
-    private ArrayList<Character> characters;
+    private final ArrayList<Character> characters = new ArrayList<>();
 
-    public CharacterManager() {
-        characters = new ArrayList<>();
-    }
-
-    // Menambahkan karakter jika belum ada nama yang sama.
+    /**
+     * Menambahkan karakter jika belum ada nama yang sama.
+     *
+     * @param character karakter yang akan ditambahkan
+     * @return true jika berhasil, false jika ditolak
+     */
     public boolean addCharacter(Character character) {
+
         if (character == null) {
             return false;
         }
 
-        if (characters.contains(character)) {
+        if (findByName(character.getName()) != null) {
             return false;
         }
 
@@ -25,15 +32,20 @@ public class CharacterManager {
         return true;
     }
 
-    // Mencari karakter berdasarkan nama.
+    /**
+     * Mencari karakter berdasarkan nama.
+     *
+     * @param name nama karakter yang dicari
+     * @return karakter jika ditemukan, selain itu null
+     */
     public Character findByName(String name) {
-        if (name == null) {
+
+        if (name == null || name.trim().isEmpty()) {
             return null;
         }
 
         for (Character character : characters) {
-            if (character.getName() != null
-                    && character.getName().equalsIgnoreCase(name)) {
+            if (character.getName().equalsIgnoreCase(name.trim())) {
                 return character;
             }
         }
@@ -41,44 +53,70 @@ public class CharacterManager {
         return null;
     }
 
-    // Menghapus karakter berdasarkan nama.
+    /**
+     * Menghapus karakter berdasarkan nama.
+     *
+     * @param name nama karakter yang akan dihapus
+     * @return true jika berhasil dihapus
+     */
     public boolean removeCharacter(String name) {
+
         Character character = findByName(name);
 
         if (character == null) {
             return false;
         }
 
-        return characters.remove(character);
+        characters.remove(character);
+        return true;
     }
 
-    // Mengembalikan jumlah karakter.
+    /**
+     * Menghitung jumlah karakter dalam daftar.
+     *
+     * @return jumlah karakter
+     */
     public int getTotalCharacters() {
         return characters.size();
     }
 
-    // Mengembalikan salinan ArrayList, bukan daftar asli.
+    /**
+     * Mengembalikan salinan daftar karakter.
+     *
+     * @return salinan ArrayList karakter
+     */
     public ArrayList<Character> getAllCharacters() {
         return new ArrayList<>(characters);
     }
 
-    // Menghitung rata-rata level karakter.
+    /**
+     * Menghitung rata-rata level seluruh karakter.
+     *
+     * @return rata-rata level atau 0 jika daftar kosong
+     */
     public double getAverageLevel() {
+
         if (characters.isEmpty()) {
             return 0.0;
         }
 
-        int totalLevel = 0;
+        int total = 0;
 
         for (Character character : characters) {
-            totalLevel += character.getLevel();
+            total += character.getLevel();
         }
 
-        return (double) totalLevel / characters.size();
+        return (double) total / characters.size();
     }
 
-    // Mengembalikan semua karakter berdasarkan tipe.
+    /**
+     * Mencari karakter berdasarkan tipe.
+     *
+     * @param type tipe karakter yang dicari
+     * @return daftar baru berisi karakter dengan tipe tersebut
+     */
     public ArrayList<Character> findByType(CharacterType type) {
+
         ArrayList<Character> result = new ArrayList<>();
 
         if (type == null) {
@@ -95,12 +133,14 @@ public class CharacterManager {
     }
 
     /**
-     * Menghitung jumlah karakter berdasarkan tipe tertentu.
+     * Menghitung jumlah karakter berdasarkan tipe.
+     * Fitur tambahan untuk analisis komposisi karakter.
      *
-     * @param type tipe karakter yang ingin dihitung
+     * @param type tipe karakter yang dihitung
      * @return jumlah karakter dengan tipe tersebut
      */
     public int countByType(CharacterType type) {
+
         if (type == null) {
             return 0;
         }
