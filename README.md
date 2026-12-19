@@ -1,4 +1,4 @@
-# Character Manager — TP03
+﻿# Character Manager â€” TP03
 
 ## Deskripsi Proyek
 
@@ -25,16 +25,16 @@ Character Manager merupakan aplikasi sederhana berbasis Java untuk membuat dan m
 
 ```text
 PROJECT CHARACTER MANAGER/
-├── src/
-│   └── com/
-│       └── unpri/
-│           └── charactermanager/
-│               ├── model/
-│               │   ├── Character.java
-│               │   └── CharacterType.java
-│               └── Main.java
-├── output-terminalTP3.png
-└── README.md
+â”œâ”€â”€ src/
+â”‚   â””â”€â”€ com/
+â”‚       â””â”€â”€ unpri/
+â”‚           â””â”€â”€ charactermanager/
+â”‚               â”œâ”€â”€ model/
+â”‚               â”‚   â”œâ”€â”€ Character.java
+â”‚               â”‚   â””â”€â”€ CharacterType.java
+â”‚               â””â”€â”€ Main.java
+â”œâ”€â”€ output-terminalTP3.png
+â””â”€â”€ README.md
 ```
 
 ## Screenshot Output Program
@@ -49,7 +49,7 @@ PROJECT CHARACTER MANAGER/
 
 Melalui tugas ini, saya mempelajari penerapan konsep Object-Oriented Programming dalam Java, meliputi class, object, constructor, enum, encapsulation, getter, setter, dan validasi input.
 
-# Character Manager — TP05  AP6
+# Character Manager â€” TP05  AP6
 
 ## Deskripsi Proyek
 
@@ -71,20 +71,20 @@ Sesuaikan struktur berikut dengan folder proyek yang sebenarnya.
 
 ```text
 Character Manager/
-├── src/
-│   └── com/
-│       └── unpri/
-│           └── charactermanager/
-│               ├── model/
-│               │   ├── Character.java
-│               │   ├── CharacterType.java
-│               │   └── CharacterManager.java
-│               └── Main.java
-├── output-AP6.png
-└── README.md
+â”œâ”€â”€ src/
+â”‚   â””â”€â”€ com/
+â”‚       â””â”€â”€ unpri/
+â”‚           â””â”€â”€ charactermanager/
+â”‚               â”œâ”€â”€ model/
+â”‚               â”‚   â”œâ”€â”€ Character.java
+â”‚               â”‚   â”œâ”€â”€ CharacterType.java
+â”‚               â”‚   â””â”€â”€ CharacterManager.java
+â”‚               â””â”€â”€ Main.java
+â”œâ”€â”€ output-AP6.png
+â””â”€â”€ README.md
 ```
 
-## Bagian A — Implementasi Core
+## Bagian A â€” Implementasi Core
 
 Implementasi utama terdiri dari beberapa method berikut:
 
@@ -97,7 +97,7 @@ Implementasi utama terdiri dari beberapa method berikut:
 
 Penggunaan `equals()` memungkinkan sistem mengenali dua objek dengan nama yang sama sebagai karakter yang dianggap sama untuk kebutuhan pengecekan duplikat.
 
-## Bagian B — Mini-Challenge
+## Bagian B â€” Mini-Challenge
 
 Dua method tambahan yang diimplementasikan:
 
@@ -106,7 +106,7 @@ Dua method tambahan yang diimplementasikan:
 
 Kedua method diuji melalui `Main.java` untuk memperlihatkan hasil penghitungan rata-rata level dan pencarian berdasarkan tipe karakter.
 
-## Bagian C — Fitur Analitik Rancangan Sendiri
+## Bagian C â€” Fitur Analitik Rancangan Sendiri
 
 ### Method countByType()
 
@@ -139,19 +139,19 @@ Pengujian dilakukan melalui `Main.java`, meliputi:
 
 *Ganti nama gambar jika screenshot yang digunakan memiliki nama file berbeda.*
 
-## Bagian D — Dokumentasi Analisis Reference dan Rancangan
+## Bagian D â€” Dokumentasi Analisis Reference dan Rancangan
 
 Dokumentasi analisis minimal 500 kata yang membahas reference, primitive value, static variable, equals(), dan risiko pengembalian ArrayList asli dapat dibaca melalui Google Docs berikut:
 
 **[Buka Dokumentasi Analisis AP6](https://1drv.ms/w/c/251df1b2271152b7/IQCC9eXdnZzNTpthjK4rfdtdAey2ET7hRoo_OO944kTWW3w?e=bNPHt9)**
 
-Dokumen dibagikan dengan akses **Siapa saja yang memiliki link — Pelihat**.
+Dokumen dibagikan dengan akses **Siapa saja yang memiliki link â€” Pelihat**.
 
 ## Kesimpulan
 
 Melalui tugas AP6, saya mempelajari cara mengelola kumpulan objek menggunakan ArrayList, menerapkan equals() untuk membandingkan objek, menjaga encapsulation, serta memahami perbedaan antara reference dan object. Saya juga mengembangkan fitur analitik sendiri melalui method countByType() untuk menambah kemampuan pengelolaan karakter.
 
-# Character Manager Sprint 3 – GUI DAN MVC (JAVA SWING)
+# Character Manager Sprint 3 â€“ GUI DAN MVC (JAVA SWING)
 
 ## A. Implementasi MainWindow
 
@@ -181,15 +181,15 @@ Aplikasi menggunakan delapan karakter, yaitu:
 | 5 | Luna | HEALER | 5 |
 | 6 | Raka | MAGE | 5 |
 | 7 | Freya | HEALER | 6 |
-| 8 | Orion | ARCHER | 4 → 6 |
+| 8 | Orion | ARCHER | 4 â†’ 6 |
 
 ### Karakter Baru dan Alasan Pemilihan
 
-- **Leon – WARRIOR, Level 8:** ditambahkan sebagai karakter petarung dengan level tinggi.
-- **Luna – HEALER, Level 5:** ditambahkan sebagai karakter pendukung dengan level menengah.
-- **Raka – MAGE, Level 5:** ditambahkan untuk menambah variasi karakter penyihir.
-- **Freya – HEALER, Level 6:** ditambahkan sebagai karakter pendukung dengan level lebih tinggi.
-- **Orion – ARCHER, Level 4:** ditambahkan sebagai karakter pemanah. Levelnya kemudian diubah menjadi 6 untuk pengujian perubahan statistik.
+- **Leon â€“ WARRIOR, Level 8:** ditambahkan sebagai karakter petarung dengan level tinggi.
+- **Luna â€“ HEALER, Level 5:** ditambahkan sebagai karakter pendukung dengan level menengah.
+- **Raka â€“ MAGE, Level 5:** ditambahkan untuk menambah variasi karakter penyihir.
+- **Freya â€“ HEALER, Level 6:** ditambahkan sebagai karakter pendukung dengan level lebih tinggi.
+- **Orion â€“ ARCHER, Level 4:** ditambahkan sebagai karakter pemanah. Levelnya kemudian diubah menjadi 6 untuk pengujian perubahan statistik.
 
 ### Pengujian Rata-rata Level
 
@@ -221,7 +221,7 @@ Perubahan dilakukan dengan menaikkan level Orion dari 4 menjadi 6. Nilai rata-ra
 
 Dokumen analisis konseptual TP8:
 
-**[Buka Google Docs – Analisis GUI dan MVC TP8](https://1drv.ms/w/c/251df1b2271152b7/IQDomeX7PMiESIK6f-oBvQmGAUg8kMyukQFxZFaOk1m-GmE?e=LI1h4o)**
+**[Buka Google Docs â€“ Analisis GUI dan MVC TP8](https://1drv.ms/w/c/251df1b2271152b7/IQDomeX7PMiESIK6f-oBvQmGAUg8kMyukQFxZFaOk1m-GmE?e=LI1h4o)**
 
 Dokumen membahas:
 1. Perbedaan program sekuensial dan event-driven.
@@ -260,17 +260,17 @@ Pengembangan ini juga menerapkan konsep pemrograman berorientasi objek serta pem
 
 ```text
 src/
-└── com/
-    └── unpri/
-        └── charactermanager/
-            ├── Main.java
-            ├── model/
-            │   ├── Character.java
-            │   ├── CharacterManager.java
-            │   └── CharacterType.java
-            └── view/
-                ├── AppTheme.java
-                └── MainWindow.java
+â””â”€â”€ com/
+    â””â”€â”€ unpri/
+        â””â”€â”€ charactermanager/
+            â”œâ”€â”€ Main.java
+            â”œâ”€â”€ model/
+            â”‚   â”œâ”€â”€ Character.java
+            â”‚   â”œâ”€â”€ CharacterManager.java
+            â”‚   â””â”€â”€ CharacterType.java
+            â””â”€â”€ view/
+                â”œâ”€â”€ AppTheme.java
+                â””â”€â”€ MainWindow.java
 ```
 
 ## Implementasi TP10
@@ -370,7 +370,7 @@ Dokumen analisis TP10:
 Pastikan dokumen berisi analisis minimal 500 kata dan dapat diakses oleh siapa saja yang memiliki link dengan izin Viewer (Pelihat).
 
 
-# Character Manager Sprint 5 – TP12 (AP16)
+# Character Manager Sprint 5 â€“ TP12 (AP16)
 ## Sprint #5: Layout, UI Responsif & Analisis MVC
 
 ### Identitas Mahasiswa
@@ -402,17 +402,17 @@ Aplikasi juga menerapkan pemisahan tanggung jawab antara Model dan View agar pen
 
 ```text
 src/
-└── com/
-    └── unpri/
-        └── charactermanager/
-            ├── Main.java
-            ├── model/
-            │   ├── Character.java
-            │   ├── CharacterManager.java
-            │   └── CharacterType.java
-            └── view/
-                ├── AppTheme.java
-                └── MainWindow.java
+â””â”€â”€ com/
+    â””â”€â”€ unpri/
+        â””â”€â”€ charactermanager/
+            â”œâ”€â”€ Main.java
+            â”œâ”€â”€ model/
+            â”‚   â”œâ”€â”€ Character.java
+            â”‚   â”œâ”€â”€ CharacterManager.java
+            â”‚   â””â”€â”€ CharacterType.java
+            â””â”€â”€ view/
+                â”œâ”€â”€ AppTheme.java
+                â””â”€â”€ MainWindow.java
 ```
 
 ## 4. Implementasi TP12
@@ -530,19 +530,19 @@ Wireframe berikut menggambarkan susunan komponen MainWindow v0.5.
 
 Screenshot menunjukkan tampilan aplikasi ketika pertama kali dijalankan dengan ukuran jendela awal.
 
-![Ukuran Awal](Ukuran-Awal.png)
+![Ukuran Awal](screenshot/ukuran-awal.png)
 
 ### B. Jendela Dilebarkan
 
 Screenshot menunjukkan perubahan tampilan ketika jendela diperbesar. Daftar karakter dan wilayah lainnya menyesuaikan ruang yang tersedia.
 
-![Jendela Dilebarkan](jendela-Dilebarkan.png)
+![Jendela Dilebarkan](screenshot/jendela-dilebarkan.png)
 
 ### C. Jendela Dikecilkan
 
 Screenshot menunjukkan tampilan ketika ukuran jendela diperkecil. JScrollPane digunakan agar daftar karakter tetap dapat diakses melalui scrollbar.
 
-![Jendela Dikecilkan](jendela-Dikecilkan.png)
+![Jendela Dikecilkan](screenshot/jendela-dikecilkan.png)
 
 ## 9. Tabel Pengamatan Resize
 
@@ -562,7 +562,7 @@ Struktur panel bersarang ini membuat setiap bagian aplikasi memiliki tanggung ja
 
 Seluruh kode yang berhubungan dengan layout dan tampilan ditempatkan pada package view. Sementara itu, package model tetap bertanggung jawab terhadap pengelolaan data karakter.
 
-Sebagai contoh, jika pada pengembangan berikutnya daftar karakter ingin ditampilkan menggunakan JTable вместо kumpulan JLabel, perubahan dapat dilakukan pada bagian View tanpa harus mengubah kelas Character dan CharacterManager selama metode akses data yang digunakan tetap sesuai.
+Sebagai contoh, jika pada pengembangan berikutnya daftar karakter ingin ditampilkan menggunakan JTable Ð²Ð¼ÐµÑÑ‚Ð¾ kumpulan JLabel, perubahan dapat dilakukan pada bagian View tanpa harus mengubah kelas Character dan CharacterManager selama metode akses data yang digunakan tetap sesuai.
 
 Ketika komponen ditambahkan setelah jendela ditampilkan, revalidate() digunakan agar layout dihitung ulang, sedangkan repaint() digunakan untuk menggambar ulang tampilan agar perubahan terlihat pada layar.
 
@@ -572,8 +572,9 @@ Melalui TP12, saya memahami penggunaan berbagai Layout Manager dalam pengembanga
 
 Penggunaan JScrollPane membantu menjaga agar seluruh daftar karakter tetap dapat diakses ketika ukuran jendela berubah. Saya juga memahami pentingnya pemisahan Model dan View agar pengembangan tampilan tidak memengaruhi pengelolaan data karakter.
 
-## 13. Analisis Konseptual – Bagian D
+## 13. Analisis Konseptual â€“ Bagian D
 
 Dokumen analisis TP12 membahas penggunaan Layout Manager, perilaku BorderLayout, perbandingan GridLayout dan BoxLayout, pemisahan Model dan View, serta fungsi revalidate() dan repaint().
 
 **Google Docs:** [Analisis Konseptual TP12](https://1drv.ms/w/c/251df1b2271152b7/IQCOfKQ78xtuRYq8kcwh4ExlAcLfAHPzwWQOznSiiwf0_mw?e=qzxEG0)
+
