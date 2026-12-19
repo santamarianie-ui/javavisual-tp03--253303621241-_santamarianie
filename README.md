@@ -151,7 +151,7 @@ Dokumen dibagikan dengan akses **Siapa saja yang memiliki link — Pelihat**.
 
 Melalui tugas AP6, saya mempelajari cara mengelola kumpulan objek menggunakan ArrayList, menerapkan equals() untuk membandingkan objek, menjaga encapsulation, serta memahami perbedaan antara reference dan object. Saya juga mengembangkan fitur analitik sendiri melalui method countByType() untuk menambah kemampuan pengelolaan karakter.
 
-# TP8 – GUI DAN MVC (JAVA SWING)
+# Character Manager Sprint 3 – GUI DAN MVC (JAVA SWING)
 
 ## A. Implementasi MainWindow
 
@@ -235,7 +235,7 @@ Dokumen membahas:
 Melalui TP8, aplikasi Character Manager berhasil dikembangkan menggunakan Java Swing. Aplikasi dapat menampilkan data karakter secara dinamis dan menghitung rata-rata level berdasarkan data yang dikelola CharacterManager. Pengujian dilakukan dengan membandingkan rata-rata level sebelum perubahan sebesar 5.00 dan sesudah perubahan sebesar 5.25.
 
 
-# Character Manager - TP10 (AP13)
+# Character Manager 4 - TP10 (AP13)
  
 ## Identitas
 - Nama: Santa Mariani Elisabeth Simangunsong
@@ -368,3 +368,214 @@ Dokumen analisis TP10:
 **Google Docs:** [https://1drv.ms/w/c/251df1b2271152b7/IQCFOvzJMssEQY9wVb61MHpGAUGGpOqxPtRRH5LmwujDa30?e=4aJhFa]
 
 Pastikan dokumen berisi analisis minimal 500 kata dan dapat diakses oleh siapa saja yang memiliki link dengan izin Viewer (Pelihat).
+
+
+# Character Manager Sprint 5 – TP12 (AP16)
+## Sprint #5: Layout, UI Responsif & Analisis MVC
+
+### Identitas Mahasiswa
+- Nama: Santa Mariani Elisabeth Simangunsong
+- NIM: 253303621241
+- Program Studi: Sistem Informasi
+- Mata Kuliah: Java Visual
+- Dosen Pengampu: Pak Evta
+
+---
+
+## 1. Deskripsi Project
+
+Character Manager merupakan aplikasi desktop berbasis Java Swing yang digunakan untuk menampilkan informasi karakter berdasarkan nama, role, dan level.
+
+Pada TP12, aplikasi dikembangkan menjadi MainWindow v0.5 dengan menerapkan BorderLayout, JScrollPane, BoxLayout, dan GridLayout. Pengembangan ini bertujuan membuat tampilan aplikasi lebih terstruktur serta tetap rapi ketika ukuran jendela diperbesar atau diperkecil.
+
+Aplikasi juga menerapkan pemisahan tanggung jawab antara Model dan View agar pengelolaan data karakter tidak tercampur dengan pengaturan tampilan.
+
+## 2. Teknologi yang Digunakan
+
+- Java
+- Java Swing
+- Visual Studio Code
+- Git dan GitHub
+- Java AWT Layout Manager
+
+## 3. Struktur Project
+
+```text
+src/
+└── com/
+    └── unpri/
+        └── charactermanager/
+            ├── Main.java
+            ├── model/
+            │   ├── Character.java
+            │   ├── CharacterManager.java
+            │   └── CharacterType.java
+            └── view/
+                ├── AppTheme.java
+                └── MainWindow.java
+```
+
+## 4. Implementasi TP12
+
+### A. BorderLayout pada MainWindow v0.5
+
+MainWindow menggunakan BorderLayout dengan empat wilayah utama:
+
+| Wilayah | Komponen | Fungsi |
+|---|---|---|
+| NORTH | Header dan statistik | Menampilkan judul serta informasi statistik |
+| CENTER | JScrollPane | Menampilkan daftar kartu karakter |
+| EAST | Panel legenda | Menampilkan kategori role karakter |
+| SOUTH | Status bar | Menampilkan informasi status dan versi aplikasi |
+
+Penggunaan BorderLayout membantu membagi tampilan menjadi beberapa wilayah sehingga setiap bagian mempunyai fungsi yang jelas.
+
+### B. Daftar Karakter dan JScrollPane
+
+Daftar karakter ditempatkan pada JPanel yang menggunakan BoxLayout dengan orientasi Y_AXIS. Setiap kartu karakter ditambahkan ke panel tersebut secara vertikal.
+
+Panel daftar kemudian ditempatkan pada bagian NORTH dari panel pembungkus yang menggunakan BorderLayout. Panel pembungkus tersebut dimasukkan ke dalam JScrollPane.
+
+Penggunaan JScrollPane memungkinkan pengguna melihat seluruh daftar karakter meskipun ukuran jendela terbatas. Selain itu, setPreferredSize digunakan untuk menentukan ukuran awal area scroll.
+
+### C. Legenda Role dengan BoxLayout
+
+Panel legenda menggunakan BoxLayout dengan orientasi Y_AXIS agar setiap role tersusun secara vertikal.
+
+Legenda dibuat menggunakan perulangan CharacterType.values(), sehingga seluruh kategori role yang tersedia pada enum dapat ditampilkan secara otomatis.
+
+Komponen Box.createVerticalStrut() digunakan untuk memberikan jarak antaritem, sedangkan Box.createVerticalGlue() digunakan untuk mengisi ruang kosong.
+
+### D. Status Bar
+
+Status bar ditempatkan pada wilayah SOUTH menggunakan BorderLayout.
+
+- Bagian kiri menampilkan informasi status aplikasi.
+- Bagian kanan menampilkan versi aplikasi, yaitu v0.5.
+
+Penggunaan BorderLayout memudahkan pemisahan informasi di sisi kiri dan kanan.
+
+## 5. Panel Tambahan
+
+Pada TP12, saya menambahkan panel statistik menggunakan GridLayout(2, 2).
+
+Panel tersebut menampilkan empat informasi:
+1. Total karakter.
+2. Rata-rata level.
+3. Jumlah karakter dengan level tinggi.
+4. Jumlah role.
+
+Saya memilih GridLayout karena empat informasi statistik membutuhkan pembagian ruang yang sama dalam dua baris dan dua kolom. Dengan susunan tersebut, informasi lebih mudah dibaca dan terlihat teratur.
+
+Layout yang tidak saya pilih adalah FlowLayout karena susunan komponennya mengikuti aliran horizontal dan dapat berpindah baris ketika ruang tersedia berubah. Untuk panel statistik ini, saya membutuhkan susunan yang tetap dan konsisten.
+
+## 6. Data Karakter
+
+Aplikasi menggunakan delapan karakter dengan variasi role dan level.
+
+| No. | Nama | Role | Level |
+|---|---|---|---:|
+| 1 | Arjuna | WARRIOR | 5 |
+| 2 | Merlin | MAGE | 3 |
+| 3 | Athena | ARCHER | 4 |
+| 4 | Leon | WARRIOR | 8 |
+| 5 | Luna | HEALER | 5 |
+| 6 | Raka | MAGE | 5 |
+| 7 | Freya | HEALER | 6 |
+| 8 | Orion | ARCHER | 6 |
+
+Total level: 42
+
+Rata-rata level:
+
+42 / 8 = 5,25
+
+## 7. Wireframe Aplikasi
+
+Wireframe berikut menggambarkan susunan komponen MainWindow v0.5.
+
+```text
++------------------------------------------------------+
+|                    NORTH                             |
+|                 CHARACTER MANAGER                    |
+|------------------------------------------------------|
+| Total Karakter | Rata-rata Level                     |
+| Level Tinggi   | Jumlah Role                         |
++--------------------------------------+---------------+
+|                                      |               |
+|              CENTER                  |     EAST      |
+|                                      |               |
+|          DAFTAR KARAKTER             |    LEGENDA    |
+|                                      |               |
+|          +------------------+        |   WARRIOR     |
+|          | Arjuna - Lv. 5   |        |   MAGE        |
+|          +------------------+        |   ARCHER      |
+|          | Merlin - Lv. 3   |        |   HEALER      |
+|          +------------------+        |               |
+|          | Athena - Lv. 4   |        |               |
+|          +------------------+        |               |
+|          | Karakter lain    |        |               |
+|          +------------------+        |               |
+|                                      |               |
+|             SCROLL PANE              |               |
++--------------------------------------+---------------+
+| Status aplikasi                  v0.5                |
+|                     SOUTH                            |
++------------------------------------------------------+
+```
+
+## 8. Screenshot Pengujian Responsivitas
+
+### A. Ukuran Awal
+
+Screenshot menunjukkan tampilan aplikasi ketika pertama kali dijalankan dengan ukuran jendela awal.
+
+![Ukuran Awal](screenshot/ukuran-awal.png)
+
+### B. Jendela Dilebarkan
+
+Screenshot menunjukkan perubahan tampilan ketika jendela diperbesar. Daftar karakter dan wilayah lainnya menyesuaikan ruang yang tersedia.
+
+![Jendela Dilebarkan](screenshot/jendela-dilebarkan.png)
+
+### C. Jendela Dikecilkan
+
+Screenshot menunjukkan tampilan ketika ukuran jendela diperkecil. JScrollPane digunakan agar daftar karakter tetap dapat diakses melalui scrollbar.
+
+![Jendela Dikecilkan](screenshot/jendela-dikecilkan.png)
+
+## 9. Tabel Pengamatan Resize
+
+| Kondisi | Prediksi | Hasil Pengamatan |
+|---|---|---|
+| Ukuran awal | Seluruh wilayah terlihat sesuai ukuran awal | Isi aplikasi tampil sesuai susunan layout |
+| Jendela dilebarkan | Area CENTER memperoleh ruang lebih besar | Daftar karakter menyesuaikan ruang yang tersedia |
+| Jendela dikecilkan | Area daftar menjadi lebih terbatas dan scrollbar digunakan | Daftar karakter tetap dapat diakses melalui scrollbar |
+
+## 10. Struktur Panel Bersarang
+
+Struktur tampilan aplikasi dimulai dari MainWindow yang memiliki mainPanel dengan BorderLayout. Pada wilayah NORTH terdapat header dan panel statistik yang menggunakan GridLayout. Wilayah CENTER berisi JScrollPane yang membungkus panel daftar karakter, sedangkan panel daftar menggunakan BoxLayout untuk menyusun kartu secara vertikal. Wilayah EAST berisi legenda dengan BoxLayout Y_AXIS dan wilayah SOUTH berisi status bar dengan BorderLayout.
+
+Struktur panel bersarang ini membuat setiap bagian aplikasi memiliki tanggung jawab tampilan yang terpisah sehingga lebih mudah diatur dan dikembangkan.
+
+## 11. Pemisahan Model dan View
+
+Seluruh kode yang berhubungan dengan layout dan tampilan ditempatkan pada package view. Sementara itu, package model tetap bertanggung jawab terhadap pengelolaan data karakter.
+
+Sebagai contoh, jika pada pengembangan berikutnya daftar karakter ingin ditampilkan menggunakan JTable вместо kumpulan JLabel, perubahan dapat dilakukan pada bagian View tanpa harus mengubah kelas Character dan CharacterManager selama metode akses data yang digunakan tetap sesuai.
+
+Ketika komponen ditambahkan setelah jendela ditampilkan, revalidate() digunakan agar layout dihitung ulang, sedangkan repaint() digunakan untuk menggambar ulang tampilan agar perubahan terlihat pada layar.
+
+## 12. Kesimpulan
+
+Melalui TP12, saya memahami penggunaan berbagai Layout Manager dalam pengembangan aplikasi Java Swing. BorderLayout membantu membagi wilayah utama aplikasi, BoxLayout digunakan untuk menyusun daftar karakter dan legenda secara vertikal, sedangkan GridLayout digunakan untuk panel statistik.
+
+Penggunaan JScrollPane membantu menjaga agar seluruh daftar karakter tetap dapat diakses ketika ukuran jendela berubah. Saya juga memahami pentingnya pemisahan Model dan View agar pengembangan tampilan tidak memengaruhi pengelolaan data karakter.
+
+## 13. Analisis Konseptual – Bagian D
+
+Dokumen analisis TP12 membahas penggunaan Layout Manager, perilaku BorderLayout, perbandingan GridLayout dan BoxLayout, pemisahan Model dan View, serta fungsi revalidate() dan repaint().
+
+**Google Docs:** [Analisis Konseptual TP12](https://1drv.ms/w/c/251df1b2271152b7/IQCOfKQ78xtuRYq8kcwh4ExlAcLfAHPzwWQOznSiiwf0_mw?e=qzxEG0)
+
+Dokumen analisis berisi minimal 500 kata dan dapat diakses oleh siapa saja yang memiliki link dengan izin Viewer (Pelihat).

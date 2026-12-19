@@ -14,7 +14,6 @@ public class Main {
 
         CharacterManager manager = new CharacterManager();
 
-        // Data karakter sebelum perubahan (rata-rata 5,00)
         manager.addCharacter(
                 new Character("Arjuna", CharacterType.WARRIOR, 5));
 
@@ -36,14 +35,15 @@ public class Main {
         manager.addCharacter(
                 new Character("Freya", CharacterType.HEALER, 6));
 
-        // Perubahan level Orion dari 4 menjadi 6
         manager.addCharacter(
                 new Character("Orion", CharacterType.ARCHER, 6));
 
-        // Menampilkan aplikasi
         SwingUtilities.invokeLater(() -> {
+
             MainWindow window = new MainWindow(manager);
+
             window.setVisible(true);
+
         });
     }
 }
