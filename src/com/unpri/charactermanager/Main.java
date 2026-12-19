@@ -14,15 +14,33 @@ public class Main {
 
         CharacterManager manager = new CharacterManager();
 
-        manager.addCharacter(new Character("Arjuna", CharacterType.WARRIOR, 5));
-        manager.addCharacter(new Character("Merlin", CharacterType.MAGE, 3));
-        manager.addCharacter(new Character("Athena", CharacterType.ARCHER, 4));
-        manager.addCharacter(new Character("Leon", CharacterType.WARRIOR, 8));
-        manager.addCharacter(new Character("Luna", CharacterType.HEALER, 5));
-        manager.addCharacter(new Character("Raka", CharacterType.MAGE, 5));
-        manager.addCharacter(new Character("Freya", CharacterType.HEALER, 6));
-        manager.addCharacter(new Character("Orion", CharacterType.ARCHER, 6));
+        // Data karakter sebelum perubahan (rata-rata 5,00)
+        manager.addCharacter(
+                new Character("Arjuna", CharacterType.WARRIOR, 5));
 
+        manager.addCharacter(
+                new Character("Merlin", CharacterType.MAGE, 3));
+
+        manager.addCharacter(
+                new Character("Athena", CharacterType.ARCHER, 4));
+
+        manager.addCharacter(
+                new Character("Leon", CharacterType.WARRIOR, 8));
+
+        manager.addCharacter(
+                new Character("Luna", CharacterType.HEALER, 5));
+
+        manager.addCharacter(
+                new Character("Raka", CharacterType.MAGE, 5));
+
+        manager.addCharacter(
+                new Character("Freya", CharacterType.HEALER, 6));
+
+        // Perubahan level Orion dari 4 menjadi 6
+        manager.addCharacter(
+                new Character("Orion", CharacterType.ARCHER, 6));
+
+        // Menampilkan aplikasi
         SwingUtilities.invokeLater(() -> {
             MainWindow window = new MainWindow(manager);
             window.setVisible(true);

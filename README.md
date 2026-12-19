@@ -233,3 +233,138 @@ Dokumen membahas:
 ## Kesimpulan
 
 Melalui TP8, aplikasi Character Manager berhasil dikembangkan menggunakan Java Swing. Aplikasi dapat menampilkan data karakter secara dinamis dan menghitung rata-rata level berdasarkan data yang dikelola CharacterManager. Pengujian dilakukan dengan membandingkan rata-rata level sebelum perubahan sebesar 5.00 dan sesudah perubahan sebesar 5.25.
+
+
+# Character Manager - TP10 (AP13)
+ 
+## Identitas
+- Nama: Santa Mariani Elisabeth Simangunsong
+- NIM: 253303621241
+- Program Studi: Sistem Informasi
+- Mata Kuliah: Java Visual
+- Dosen Pengampu: Pak Evta
+
+## Deskripsi Project
+
+Character Manager merupakan aplikasi berbasis Java Swing yang digunakan untuk menampilkan dan mengelola informasi karakter. Pada TP10, aplikasi dikembangkan dengan menerapkan pemisahan tampilan menggunakan AppTheme agar pengaturan warna, font, dan border lebih terorganisasi.
+
+Pengembangan ini juga menerapkan konsep pemrograman berorientasi objek serta pemisahan tanggung jawab antara Model dan View.
+
+## Teknologi yang Digunakan
+- Java
+- Java Swing
+- Visual Studio Code
+- Git dan GitHub
+
+## Struktur Project
+
+```text
+src/
+└── com/
+    └── unpri/
+        └── charactermanager/
+            ├── Main.java
+            ├── model/
+            │   ├── Character.java
+            │   ├── CharacterManager.java
+            │   └── CharacterType.java
+            └── view/
+                ├── AppTheme.java
+                └── MainWindow.java
+```
+
+## Implementasi TP10
+
+### A. AppTheme
+
+AppTheme.java dibuat di dalam package view untuk memusatkan pengaturan tampilan aplikasi.
+
+Implementasi AppTheme meliputi:
+- Konstanta warna untuk background, teks, dan setiap role karakter.
+- Konstanta font untuk judul, teks normal, teks penekanan, dan teks kecil.
+- Pengaturan border untuk header, panel, footer, scroll pane, dan kartu karakter.
+- Metode `colorFor()` untuk menentukan warna kartu berdasarkan role.
+- Metode `borderFor()` untuk menentukan border berdasarkan role.
+
+Dengan pemisahan ini, MainWindow tidak perlu membuat pengaturan warna dan font secara langsung.
+
+### B. Pengembangan MainWindow v0.4
+
+MainWindow dikembangkan menggunakan AppTheme sebagai sumber pengaturan tampilan.
+
+Implementasi meliputi:
+- Menampilkan daftar karakter menggunakan Java Swing.
+- Memberikan warna kartu berdasarkan role karakter.
+- Menggunakan `setOpaque(true)` agar background kartu terlihat.
+- Menggunakan font dan border dari AppTheme.
+- Menggunakan `pack()` untuk menyesuaikan ukuran jendela dengan komponen.
+- Menampilkan informasi karakter melalui tooltip.
+
+### C. Mini-Challenge: Level Tinggi
+
+Karakter dengan level minimal 5 mendapatkan tampilan khusus berupa warna emas dan font bold.
+
+Batas level disimpan sebagai konstanta bernama `HIGH_LEVEL_THRESHOLD` di AppTheme, sehingga angka batas tidak ditulis berulang kali secara langsung di MainWindow.
+
+### D. Dua Properti Tambahan
+
+**1. Tooltip informasi HP dan ATK**
+
+Setiap kartu karakter memiliki tooltip yang menampilkan informasi HP dan ATK ketika pengguna mengarahkan kursor ke kartu.
+
+Alasan: Pengguna dapat melihat informasi tambahan tanpa membuat tampilan utama terlalu penuh.
+
+**2. Border berdasarkan role karakter**
+
+Setiap role memiliki warna border yang berbeda.
+
+Alasan: Perbedaan border membantu pengguna mengenali kategori karakter dengan lebih mudah.
+
+## Data Karakter
+
+Aplikasi menggunakan delapan karakter dengan variasi role dan level.
+
+| No. | Nama | Role | Level |
+|---|---|---|---:|
+| 1 | Arjuna | WARRIOR | 5 |
+| 2 | Merlin | MAGE | 3 |
+| 3 | Athena | ARCHER | 4 |
+| 4 | Leon | WARRIOR | 8 |
+| 5 | Luna | HEALER | 5 |
+| 6 | Raka | MAGE | 5 |
+| 7 | Freya | HEALER | 6 |
+| 8 | Orion | ARCHER | 6 |
+
+## Screenshot Aplikasi
+
+### Sebelum Perubahan - MainWindow v0.3
+
+Screenshot berikut menunjukkan tampilan aplikasi sebelum penerapan AppTheme dan fitur tambahan TP10.
+
+![Screenshot Sebelum TP10](screenshot sebelumTP10.png)
+
+### Sesudah Perubahan - MainWindow v0.4
+
+Screenshot berikut menunjukkan tampilan aplikasi setelah penerapan AppTheme, warna berdasarkan role, border, tooltip, dan penekanan visual untuk karakter dengan level minimal 5.
+
+![Screenshot Sesudah TP10](screenshot sesudahTP10.png)
+
+## Analisis Konseptual
+
+Pengaturan warna, font, dan border sebaiknya diletakkan di AppTheme karena semuanya merupakan bagian dari tanggung jawab tampilan (View). Character sebagai Model bertugas menyimpan dan mengelola informasi karakter seperti nama, role, dan level, bukan menentukan bagaimana karakter tersebut harus ditampilkan.
+
+Jika pengaturan tampilan dimasukkan ke dalam Character, akan terjadi ketergantungan antara Model dan komponen antarmuka. Akibatnya, perubahan desain dapat memengaruhi kelas Model dan membuat kode lebih sulit dirawat. Selain itu, penggunaan Model untuk berbagai jenis tampilan menjadi kurang fleksibel karena aturan visual tercampur dengan data bisnis.
+
+Dengan menggunakan AppTheme, pengaturan tampilan dapat digunakan kembali dan diubah secara terpusat tanpa harus mengubah Character.
+
+## Kesimpulan
+
+Melalui TP10, saya memahami pentingnya pemisahan tanggung jawab antara Model dan View dalam pengembangan aplikasi Java Swing. Penggunaan AppTheme membuat pengaturan warna, font, dan border lebih terstruktur. Selain itu, penggunaan konstanta, tooltip, border berdasarkan role, serta `pack()` membantu menghasilkan aplikasi yang lebih konsisten dan mudah dikembangkan.
+
+## Analisis Konseptual - Bagian D
+
+Dokumen analisis TP10:
+
+**Google Docs:** [https://1drv.ms/w/c/251df1b2271152b7/IQCFOvzJMssEQY9wVb61MHpGAUGGpOqxPtRRH5LmwujDa30?e=4aJhFa]
+
+Pastikan dokumen berisi analisis minimal 500 kata dan dapat diakses oleh siapa saja yang memiliki link dengan izin Viewer (Pelihat).
