@@ -207,11 +207,11 @@ Perubahan dilakukan dengan menaikkan level Orion dari 4 menjadi 6. Nilai rata-ra
 
 ### Screenshot Sebelum Perubahan
 
-![Screenshot sebelum perubahan - rata-rata 5.00](screenshot sebelumTP08.png)
+![Screenshot sebelum perubahan - rata-rata 5.00](screenshot/tp08-sebelum.png)
 
 ### Screenshot Sesudah Perubahan
 
-![Screenshot sesudah perubahan - rata-rata 5.25](screenshot sesudahTP08.png)
+![Screenshot sesudah perubahan - rata-rata 5.25](screenshot/tp08-sesudah.png)
 
 ## C. Aliran Data dan Konsep MVC
 
