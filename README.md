@@ -48,3 +48,106 @@ PROJECT CHARACTER MANAGER/
 ## Kesimpulan
 
 Melalui tugas ini, saya mempelajari penerapan konsep Object-Oriented Programming dalam Java, meliputi class, object, constructor, enum, encapsulation, getter, setter, dan validasi input.
+
+# Character Manager — TP05  AP6
+
+## Deskripsi Proyek
+
+Character Manager merupakan aplikasi berbasis Java yang digunakan untuk mengelola data karakter. Proyek ini dibuat untuk memenuhi tugas AP6 mata kuliah Java Visual SIH-6406, Program Studi Sistem Informasi, Universitas Prima Indonesia.
+
+Tugas ini mengimplementasikan konsep Object-Oriented Programming (OOP), pengelolaan koleksi objek menggunakan ArrayList, encapsulation, reference, serta analisis perilaku program.
+
+## Identitas Mahasiswa
+
+- **Nama:** Santa Mariani Elisabeth Simangunsong
+- **NIM:** 253303621241
+- **Program Studi:** Sistem Informasi
+- **Mata Kuliah:** Java Visual SIH-6406
+- **Tugas:** AP6
+
+## Struktur Proyek
+
+Sesuaikan struktur berikut dengan folder proyek yang sebenarnya.
+
+```text
+Character Manager/
+├── src/
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
+│               ├── model/
+│               │   ├── Character.java
+│               │   ├── CharacterType.java
+│               │   └── CharacterManager.java
+│               └── Main.java
+├── output-AP6.png
+└── README.md
+```
+
+## Bagian A — Implementasi Core
+
+Implementasi utama terdiri dari beberapa method berikut:
+
+1. `equals()` membandingkan objek Character berdasarkan nama.
+2. `addCharacter()` menambahkan karakter dan menolak nama duplikat.
+3. `findByName()` mencari karakter berdasarkan nama.
+4. `removeCharacter()` menghapus karakter berdasarkan nama.
+5. `getTotalCharacters()` menghitung jumlah karakter.
+6. `getAllCharacters()` mengembalikan salinan ArrayList agar daftar internal tidak dapat dimodifikasi secara langsung.
+
+Penggunaan `equals()` memungkinkan sistem mengenali dua objek dengan nama yang sama sebagai karakter yang dianggap sama untuk kebutuhan pengecekan duplikat.
+
+## Bagian B — Mini-Challenge
+
+Dua method tambahan yang diimplementasikan:
+
+- `getAverageLevel()` menghitung rata-rata level seluruh karakter. Jika daftar kosong, method mengembalikan nilai 0 agar tidak terjadi pembagian dengan nol.
+- `findByType(CharacterType type)` mencari dan mengembalikan ArrayList berisi karakter yang memiliki tipe sesuai parameter.
+
+Kedua method diuji melalui `Main.java` untuk memperlihatkan hasil penghitungan rata-rata level dan pencarian berdasarkan tipe karakter.
+
+## Bagian C — Fitur Analitik Rancangan Sendiri
+
+### Method countByType()
+
+Saya menambahkan method `countByType(CharacterType type)` pada class `CharacterManager`.
+
+Method ini digunakan untuk menghitung jumlah karakter berdasarkan tipe tertentu, seperti WARRIOR, MAGE, ARCHER, dan HEALER.
+
+Saya memilih fitur ini karena pengguna dapat mengetahui komposisi karakter berdasarkan kategorinya tanpa menghitung satu per satu secara manual.
+
+Method ini juga menerapkan prinsip encapsulation karena hanya mengembalikan hasil berupa angka dan tidak mengekspos ArrayList internal. Dengan demikian, struktur data yang dikelola oleh CharacterManager tetap terlindungi.
+
+## Pengujian Program
+
+Pengujian dilakukan melalui `Main.java`, meliputi:
+
+1. Menambahkan beberapa karakter.
+2. Mencoba menambahkan karakter dengan nama duplikat.
+3. Mencari karakter berdasarkan nama.
+4. Menghitung jumlah karakter.
+5. Menguji salinan ArrayList dengan mengosongkan list hasil salinan.
+6. Menghitung rata-rata level.
+7. Mencari karakter berdasarkan tipe.
+8. Menghitung jumlah karakter berdasarkan tipe.
+9. Menghapus karakter.
+10. Menguji rata-rata level ketika daftar karakter kosong.
+
+## Screenshot Hasil Program
+
+![Output Program AP6](output-AP6.png)
+
+*Ganti nama gambar jika screenshot yang digunakan memiliki nama file berbeda.*
+
+## Bagian D — Dokumentasi Analisis Reference dan Rancangan
+
+Dokumentasi analisis minimal 500 kata yang membahas reference, primitive value, static variable, equals(), dan risiko pengembalian ArrayList asli dapat dibaca melalui Google Docs berikut:
+
+**[Buka Dokumentasi Analisis AP6](https://1drv.ms/w/c/251df1b2271152b7/IQCC9eXdnZzNTpthjK4rfdtdAey2ET7hRoo_OO944kTWW3w?e=bNPHt9)**
+
+Dokumen dibagikan dengan akses **Siapa saja yang memiliki link — Pelihat**.
+
+## Kesimpulan
+
+Melalui tugas AP6, saya mempelajari cara mengelola kumpulan objek menggunakan ArrayList, menerapkan equals() untuk membandingkan objek, menjaga encapsulation, serta memahami perbedaan antara reference dan object. Saya juga mengembangkan fitur analitik sendiri melalui method countByType() untuk menambah kemampuan pengelolaan karakter.
+

@@ -1,14 +1,10 @@
 
 package com.unpri.charactermanager.model;
 
-/**
- * Merepresentasikan satu karakter dalam aplikasi Character Manager.
- * Menerapkan prinsip Encapsulation dengan atribut private
- * dan akses melalui getter dan setter.
- */
+import java.util.Objects;
+
 public class Character {
 
-    // ===== ATRIBUT PRIVATE =====
     private int id;
     private String name;
     private CharacterType type;
@@ -17,19 +13,20 @@ public class Character {
     private int attackPower;
     private int mana;
 
-    // ===== CONSTRUCTOR 1 =====
-    // Membuat karakter baru
+    // Menghitung jumlah objek Character yang dibuat.
+    private static int totalCharacterCreated = 0;
+
     public Character(String name, CharacterType type, int level) {
         this.name = name;
         this.type = type;
         this.level = level;
-        this.hitPoints = calculateBaseHP();
-        this.attackPower = calculateBaseAttack();
+        this.hitPoints = 100 + (level * 10);
+        this.attackPower = 10 + (level * 5);
         this.mana = 0;
+
+        totalCharacterCreated++;
     }
 
-    // ===== CONSTRUCTOR 2 =====
-    // Memuat karakter dengan data lengkap
     public Character(int id, String name, CharacterType type,
             int level, int hitPoints, int attackPower) {
         this.id = id;
@@ -39,18 +36,10 @@ public class Character {
         this.hitPoints = hitPoints;
         this.attackPower = attackPower;
         this.mana = 0;
+
+        totalCharacterCreated++;
     }
 
-    // ===== HELPER METHOD =====
-    private int calculateBaseHP() {
-        return 100 + (level * 10);
-    }
-
-    private int calculateBaseAttack() {
-        return 10 + (level * 5);
-    }
-
-    // ===== GETTER =====
     public int getId() {
         return id;
     }
@@ -79,7 +68,10 @@ public class Character {
         return mana;
     }
 
-    // ===== SETTER =====
+    public static int getTotalCharacterCreated() {
+        return totalCharacterCreated;
+    }
+
     public void setId(int id) {
         this.id = id;
     }
@@ -99,8 +91,8 @@ public class Character {
         }
 
         this.level = level;
-        this.hitPoints = calculateBaseHP();
-        this.attackPower = calculateBaseAttack();
+        this.hitPoints = 100 + (level * 10);
+        this.attackPower = 10 + (level * 5);
     }
 
     public void setHitPoints(int hitPoints) {
@@ -111,7 +103,6 @@ public class Character {
         this.attackPower = attackPower;
     }
 
-    // ===== SETTER MANA =====
     public void setMana(int mana) {
         if (mana < 0) {
             throw new IllegalArgumentException(
@@ -121,19 +112,30 @@ public class Character {
         this.mana = mana;
     }
 
-    // ===== LEVEL UP =====
-    public void levelUp() {
-        level++;
-        hitPoints += 10;
-        attackPower += 5;
-    }
-
-    // ===== CEK STATUS HIDUP =====
     public boolean isAlive() {
         return hitPoints > 0;
     }
 
-    // ===== TOSTRING =====
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (!(obj instanceof Character)) {
+            return false;
+        }
+
+        Character other = (Character) obj;
+
+        return Objects.equals(this.name, other.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
+    }
+
     @Override
     public String toString() {
         return "Character{" +
