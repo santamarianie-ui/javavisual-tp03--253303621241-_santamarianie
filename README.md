@@ -578,3 +578,89 @@ Dokumen analisis TP12 membahas penggunaan Layout Manager, perilaku BorderLayout,
 
 **Google Docs:** [Analisis Konseptual TP12](https://1drv.ms/w/c/251df1b2271152b7/IQCOfKQ78xtuRYq8kcwh4ExlAcLfAHPzwWQOznSiiwf0_mw?e=qzxEG0)
 
+# Character Manager — TP14
+
+## Deskripsi Proyek
+
+Character Manager merupakan aplikasi desktop berbasis Java Swing untuk membuat, menambahkan, dan mengelola data karakter berdasarkan nama, role, dan level. Proyek ini dikembangkan untuk memenuhi tugas TP14 mata kuliah Java Visual SIH-6406 di Universitas Prima Indonesia.
+
+Pada TP14, aplikasi dikembangkan dengan menambahkan form input, validasi nama, validasi level, serta aturan tambahan melalui Mini Challenge. Pengembangan tetap mempertahankan tampilan dan fitur dari sprint sebelumnya, seperti kartu karakter berdasarkan role, statistik karakter, legenda role, dan status bar.
+
+## Identitas Mahasiswa
+
+- Nama: Santa Mariani Elisabeth Simangunsong
+- NIM: 253303621241
+- Program Studi: Sistem Informasi
+- Mata Kuliah: Java Visual SIH-6406
+
+## Fitur Program
+
+1. Mengelola data karakter menggunakan class `Character`.
+2. Menggunakan enum `CharacterType` untuk menentukan role karakter.
+3. Menggunakan `CharacterManager` untuk menyimpan dan mengelola daftar karakter.
+4. Menggunakan `JTextField` untuk memasukkan nama karakter.
+5. Menggunakan `JComboBox` untuk memilih role karakter.
+6. Menggunakan `JSpinner` untuk menentukan level karakter dengan rentang 1–99.
+7. Melakukan validasi nama berdasarkan kelengkapan, panjang, format, dan keunikan.
+8. Menerapkan aturan nama tidak boleh memiliki dua spasi berurutan.
+9. Menerapkan aturan khusus Mage dengan level maksimal 60 pada Model.
+10. Menerapkan batas maksimal 20 karakter dalam daftar.
+11. Menampilkan pesan kesalahan secara langsung pada form.
+12. Menggunakan `refreshList()` untuk memperbarui daftar karakter dan statistik.
+13. Menampilkan total karakter, rata-rata level, level tertinggi, dan jumlah role.
+14. Menampilkan kartu karakter dengan warna berbeda berdasarkan role.
+15. Menggunakan `equals()` dan `hashCode()` untuk membandingkan karakter berdasarkan nama tanpa membedakan huruf besar dan kecil.
+
+## Struktur Proyek
+
+```text
+PROJECT CHARACTER MANAGER/
+├── src/
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
+│               ├── Main.java
+│               ├── model/
+│               │   ├── Character.java
+│               │   ├── CharacterManager.java
+│               │   └── CharacterType.java
+│               └── view/
+│                   ├── AppTheme.java
+│                   ├── CharacterFormPanel.java
+│                   └── MainWindow.java
+├── screenshot/
+│   ├── validasi-nama-kosong.png
+│   ├── validasi-nama-duplikat.png
+│   └── karakter-berhasil-ditambahkan.png
+└── README.md
+```
+
+## Screenshot Output Program
+
+### 1. Validasi Nama Kosong
+
+Menampilkan pesan kesalahan ketika pengguna mencoba menambahkan karakter tanpa mengisi nama.
+
+![Validasi Nama Kosong](screenshot/validasi-nama-kosong.png)
+
+### 2. Validasi Nama Duplikat
+
+Menampilkan pesan kesalahan ketika pengguna memasukkan nama karakter yang sudah terdaftar.
+
+![Validasi Nama Duplikat](screenshot/validasi-nama-duplikat.png)
+
+### 3. Berhasil Menambahkan Karakter
+
+Menampilkan karakter baru yang berhasil ditambahkan ke dalam daftar karakter.
+
+![Berhasil Menambahkan Karakter](screenshot/karakter-berhasil-ditambahkan.png)
+
+## Dokumentasi Google Docs
+
+[Klik di sini untuk membuka dokumentasi TP14](https://1drv.ms/w/c/251df1b2271152b7/IQBJgsAJcgtnRKcjleH8zaLtAexQqIRoGEMk_8PtBXcpHxs?e=pnp3Zj)
+
+Dokumentasi berisi pembahasan mengenai pemilihan komponen form, perbedaan validasi format dan semantik, validasi dua lapisan View dan Model, pesan kesalahan, serta analisis penggunaan `getSelectedItem()`, `getValue()`, dan kompromi implementasi MVC.
+
+## Kesimpulan
+
+Melalui tugas TP14 ini, saya mempelajari penerapan validasi input pada aplikasi Java Swing dengan menggunakan komponen form yang sesuai. Saya juga memahami pembagian tanggung jawab validasi antara View dan Model, penerapan exception handling menggunakan `IllegalArgumentException`, serta pengelolaan data karakter menggunakan `CharacterManager`. Selain itu, tugas ini membantu saya memahami pentingnya validasi dua lapisan agar aturan program tetap diterapkan meskipun data tidak dimasukkan melalui form. Pengembangan ini juga meningkatkan pemahaman saya mengenai konsep MVC dan proses integrasi antara tampilan dengan pengelolaan data karakter.

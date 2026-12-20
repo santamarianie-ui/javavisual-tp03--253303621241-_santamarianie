@@ -1,70 +1,49 @@
-
 package com.unpri.charactermanager.model;
 
 import java.util.Objects;
+import java.util.Locale;
 
-/**
- * Merepresentasikan satu karakter dalam aplikasi Character Manager.
- * Menggunakan encapsulation dengan atribut private.
- */
 public class Character {
 
-    private int id;
     private String name;
     private CharacterType type;
     private int level;
-    private int hitPoints;
-    private int attackPower;
-    private int mana;
 
-    /**
-     * Membuat karakter baru.
-     */
     public Character(String name, CharacterType type, int level) {
+
+        // Validasi kelengkapan nama
         if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nama tidak boleh kosong");
+            throw new IllegalArgumentException(
+                    "Nama karakter wajib diisi!");
         }
 
+        // Validasi panjang nama
+        if (name.trim().length() > 20) {
+            throw new IllegalArgumentException(
+                    "Nama karakter maksimal 20 karakter!");
+        }
+
+        // Validasi role
         if (type == null) {
-            throw new IllegalArgumentException("Tipe karakter tidak boleh null");
+            throw new IllegalArgumentException(
+                    "Role karakter wajib dipilih!");
         }
 
+        // Validasi level
         if (level < 1 || level > 99) {
             throw new IllegalArgumentException(
-                    "Level harus antara 1 sampai 99");
+                    "Level harus berada antara 1 sampai 99!");
+        }
+
+        // Mini Challenge: Mage maksimal level 60
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException(
+                    "Level Mage maksimal 60!");
         }
 
         this.name = name.trim();
         this.type = type;
         this.level = level;
-        this.hitPoints = calculateBaseHP();
-        this.attackPower = calculateBaseAttack();
-        this.mana = 0;
-    }
-
-    /**
-     * Membuat karakter dari data yang sudah tersimpan.
-     */
-    public Character(int id, String name, CharacterType type,
-            int level, int hitPoints, int attackPower) {
-
-        this(name, type, level);
-
-        this.id = id;
-        this.hitPoints = hitPoints;
-        this.attackPower = attackPower;
-    }
-
-    private int calculateBaseHP() {
-        return 100 + (level * 10);
-    }
-
-    private int calculateBaseAttack() {
-        return 10 + (level * 5);
-    }
-
-    public int getId() {
-        return id;
     }
 
     public String getName() {
@@ -79,51 +58,32 @@ public class Character {
         return level;
     }
 
-    public int getHitPoints() {
-        return hitPoints;
+    public int getHP() {
+        return 100 + (level * 10);
     }
 
-    public int getAttackPower() {
-        return attackPower;
-    }
-
-    public int getMana() {
-        return mana;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+    public int getAP() {
+        return level * 5;
     }
 
     public void setLevel(int level) {
+
         if (level < 1 || level > 99) {
             throw new IllegalArgumentException(
-                    "Level harus antara 1 sampai 99");
+                    "Level harus berada antara 1 sampai 99!");
+        }
+
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException(
+                    "Level Mage maksimal 60!");
         }
 
         this.level = level;
-        this.hitPoints = calculateBaseHP();
-        this.attackPower = calculateBaseAttack();
     }
 
-    public void setMana(int mana) {
-        if (mana < 0) {
-            throw new IllegalArgumentException(
-                    "Mana tidak boleh negatif");
-        }
-
-        this.mana = mana;
-    }
-
-    public boolean isAlive() {
-        return hitPoints > 0;
-    }
-
-    /**
-     * Membandingkan karakter berdasarkan nama.
-     */
     @Override
     public boolean equals(Object obj) {
+
         if (this == obj) {
             return true;
         }
@@ -137,24 +97,13 @@ public class Character {
         return name.equalsIgnoreCase(other.name);
     }
 
-    /**
-     * Menghasilkan hash berdasarkan nama karakter.
-     */
     @Override
     public int hashCode() {
-        return Objects.hash(name.toLowerCase());
+        return Objects.hash(name.toLowerCase(Locale.ROOT));
     }
 
     @Override
     public String toString() {
-        return "Character{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", type=" + type +
-                ", level=" + level +
-                ", hp=" + hitPoints +
-                ", atk=" + attackPower +
-                ", mana=" + mana +
-                '}';
+        return name + " (" + type + ") - Level " + level;
     }
 }

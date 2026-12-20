@@ -1,4 +1,3 @@
-
 package com.unpri.charactermanager;
 
 import com.unpri.charactermanager.model.Character;
@@ -10,40 +9,40 @@ import javax.swing.SwingUtilities;
 
 public class Main {
 
-    public static void main(String[] args) {
+        public static void main(String[] args) {
 
-        CharacterManager manager = new CharacterManager();
+                SwingUtilities.invokeLater(() -> {
 
-        manager.addCharacter(
-                new Character("Arjuna", CharacterType.WARRIOR, 5));
+                        CharacterManager manager = new CharacterManager();
 
-        manager.addCharacter(
-                new Character("Merlin", CharacterType.MAGE, 3));
+                        // Karakter awal Sprint #4 v0.4
+                        manager.addCharacter(
+                                        new Character("Arjuna", CharacterType.WARRIOR, 5));
 
-        manager.addCharacter(
-                new Character("Athena", CharacterType.ARCHER, 4));
+                        manager.addCharacter(
+                                        new Character("Merlin", CharacterType.MAGE, 3));
 
-        manager.addCharacter(
-                new Character("Leon", CharacterType.WARRIOR, 8));
+                        manager.addCharacter(
+                                        new Character("Athena", CharacterType.ARCHER, 4));
 
-        manager.addCharacter(
-                new Character("Luna", CharacterType.HEALER, 5));
+                        manager.addCharacter(
+                                        new Character("Leon", CharacterType.WARRIOR, 8));
 
-        manager.addCharacter(
-                new Character("Raka", CharacterType.MAGE, 5));
+                        manager.addCharacter(
+                                        new Character("Luna", CharacterType.HEALER, 5));
 
-        manager.addCharacter(
-                new Character("Freya", CharacterType.HEALER, 6));
+                        manager.addCharacter(
+                                        new Character("Raka", CharacterType.MAGE, 5));
 
-        manager.addCharacter(
-                new Character("Orion", CharacterType.ARCHER, 6));
+                        manager.addCharacter(
+                                        new Character("Freya", CharacterType.HEALER, 6));
 
-        SwingUtilities.invokeLater(() -> {
+                        manager.addCharacter(
+                                        new Character("Orion", CharacterType.ARCHER, 6));
 
-            MainWindow window = new MainWindow(manager);
+                        MainWindow window = new MainWindow(manager);
 
-            window.setVisible(true);
-
-        });
-    }
+                        window.setVisible(true);
+                });
+        }
 }
